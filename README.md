@@ -1,84 +1,33 @@
-# Satya Harsha - Personal Portfolio
+# SATYA — The Digital Universe
 
-A personal portfolio website built with Flask to showcase my projects, technical skills, certifications, experience, education, and achievements.
+A cinematic personal portfolio for **Yadavalli Satya Harsha**, an AI/ML undergraduate and developer. Built with React, Vite, Three.js and motion-driven UI.
 
-## 🚀 Live Portfolio
+## Stack
+- React + Vite
+- Three.js, React Three Fiber, Drei
+- Framer Motion
+- Lucide React
 
-Coming soon.
+## Highlights
+- Interactive 3D planet and starfield
+- Responsive layout and animated sections
+- Project showcase, education, skills and milestones
+- Contact links
 
-## 📌 About the Project
+## Run locally
+```bash
+npm install
+npm run dev
+```
 
-This project is a responsive personal portfolio website developed using Flask, HTML, CSS, JavaScript, and Bootstrap.
+Build for deployment:
+```bash
+npm run build
+npm run preview
+```
 
-The website provides a central place to showcase my technical background and projects while also providing a contact form through which visitors can send messages.
+## Deploy
+Deploy as a static Vite app on Vercel or Netlify. Build command: `npm run build`; output directory: `dist`.
 
-## ✨ Features
-
-- Responsive portfolio website
-- Navigation between portfolio sections
-- About Me section
-- Technical Skills section
-- Projects showcase
-- Certifications section
-- Experience section
-- Education section
-- Achievements section
-- Contact form
-- Flash messages for successful form submission
-- SQLite database for storing contact messages
-- Bootstrap-based responsive design
-- Mobile-friendly navigation
-
-## 🛠️ Technologies Used
-
-### Backend
-- Python
-- Flask
-- Flask-SQLAlchemy
-- SQLAlchemy
-- SQLite
-
-### Frontend
-- HTML5
-- CSS3
-- JavaScript
-- Bootstrap 5
-
-### Other Tools
-- Git
-- GitHub
-- Python Virtual Environment
-
-## 📂 Project Structure
-
-```text
-personal-portfolio/
-│
-├── app.py
-├── config.py
-├── extensions.py
-├── requirements.txt
-├── .gitignore
-│
-├── models/
-│   ├── __init__.py
-│   └── message.py
-│
-├── routes/
-│   ├── __init__.py
-│   ├── main_routes.py
-│   └── contact_routes.py
-│
-├── static/
-│   ├── css/
-│   │   └── style.css
-│   │
-│   └── js/
-│       └── script.js
-│
-├── templates/
-│   ├── b.html
-│   ├── home.html
-│   └── contact.html
-│
-└── README.md
+## Credits
+Designed and built as a personal portfolio experiment by Satya Harsha.
