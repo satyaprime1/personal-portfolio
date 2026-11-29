@@ -32,7 +32,7 @@
 .navlinks a{position:relative;padding:7px 0;transition:color .2s,opacity .2s}.navlinks a.active{color:#f4f4ff}.navlinks a.active:after{content:"";position:absolute;left:0;right:0;bottom:-3px;height:2px;border-radius:2px;background:linear-gradient(90deg,#829bff,#bd8bff);box-shadow:0 0 10px #a78bfa}.navlinks a:not(.active){opacity:.78}.navlinks a:hover{opacity:1}.section,.hero,.contact{animation:pageIn .42s cubic-bezier(.2,.7,.2,1)}@keyframes pageIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
 
 /* Globe placement and separation from portfolio text */
-.scene{position:absolute;left:auto;right:0;top:0;width:56%;height:100vh;inset:auto 0  auto auto;z-index:0;pointer-events:none;opacity:.82;mask-image:linear-gradient(to left,black 75%,transparent)}
+.scene{position:absolute;left:auto;right:0;top:0;width:56%;height:100vh;inset:auto 0  auto auto;z-index:0;pointer-events:auto;opacity:.82;mask-image:linear-gradient(to left,black 75%,transparent)}
 .scene canvas{display:block}
 .hero-copy{position:relative;z-index:3;width:52%;max-width:650px}
 .hero{isolation:isolate}
