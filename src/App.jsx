@@ -7,7 +7,7 @@ import { Github, Mail, ArrowDown, ArrowUpRight, ShieldAlert, Recycle, Bot, Brain
 function Atmosphere() {
   return <mesh scale={1.13}>
     <sphereGeometry args={[1.58, 48, 48]} />
-    <shaderMaterial transparent depthWrite={false blending={2} vertexShader={`varying vec3 vNormal; void main(){vNormal=normalize(normalMatrix*normal);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}`} fragmentShader={`varying vec3 vNormal; void main(){float glow=pow(1.0-abs(dot(normalize(vNormal),vec3(0.0,0.0,1.0))),2.2);gl_FragColor=vec4(0.35,0.48,1.0,glow*0.42);}`} />
+    <shaderMaterial transparent depthWrite={false} blending={2} vertexShader={`varying vec3 vNormal; void main(){vNormal=normalize(normalMatrix*normal);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}`} fragmentShader={`varying vec3 vNormal; void main(){float glow=pow(1.0-abs(dot(normalize(vNormal),vec3(0.0,0.0,1.0))),2.2);gl_FragColor=vec4(0.35,0.48,1.0,glow*0.42);}`} />
   </mesh>
 }
 
