@@ -11,3 +11,6 @@
 
 /* Tech chips and clear project actions */
 .project-tech{display:flex;align-items:center;gap:7px;flex-wrap:wrap}.tech-chip{border:1px solid #34344e;background:#111225;border-radius:30px;padding:6px 9px;color:#aeb0d2;font:9px 'DM Mono',monospace}.project-open{display:inline-flex;align-items:center;gap:5px;margin-left:auto;color:#9c9ed0;font:9px 'DM Mono',monospace;letter-spacing:1px;transition:color .2s}.project-card:hover .project-open{color:#fff}.project-card-title svg{transition:transform .25s}.project-card:hover .project-card-title svg{transform:translate(3px,-3px)}
+
+/* Ambient cursor glow */
+.cursor-glow{position:fixed;z-index:1;width:320px;height:320px;border-radius:50%;pointer-events:none;transform:translate(-50%,-50%);background:radial-gradient(circle,rgba(107,119,255,.075),rgba(168,85,247,.025) 38%,transparent 70%);mix-blend-mode:screen;transition:left .08s linear,top .08s linear}@media(pointer:coarse){.cursor-glow{display:none}}
