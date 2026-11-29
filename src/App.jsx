@@ -38,6 +38,13 @@ function Planet() {
 }
 
 
+
+function ScrollProgress() {
+ const [progress,setProgress]=useState(0)
+ useEffect(()=>{const update=()=>{const max=document.documentElement.scrollHeight-window.innerHeight;setProgress(max>0?window.scrollY/max*100:0)};window.addEventListener('scroll',update,{passive:true});update();return()=>window.removeEventListener('scroll',update)},[])
+ return <div className="scroll-progress"><span style={{width:progress+'%'}}/></div>
+}
+
 function CursorGlow() {
   const [pos,setPos]=useState({x:0,y:0})
   useEffect(()=>{const move=e=>setPos({x:e.clientX,y:e.clientY});window.addEventListener('pointermove',move);return()=>window.removeEventListener('pointermove',move)},[])
