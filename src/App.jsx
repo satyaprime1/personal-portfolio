@@ -5,53 +5,17 @@ import { motion } from 'framer-motion'
 import { Github, Mail, ArrowDown, ArrowUpRight, ShieldAlert, Recycle, Bot, BrainCircuit, FolderSync, CloudSun } from 'lucide-react'
 
 function Atmosphere() {
-  return <mesh scale={1.13}>
-    <sphereGeometry args={[1.58, 48, 48]} />
-    <shaderMaterial transparent depthWrite={false} blending={2} vertexShader={`varying vec3 vNormal; void main(){vNormal=normalize(normalMatrix*normal);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}`} fragmentShader={`varying vec3 vNormal; void main(){float glow=pow(1.0-abs(dot(normalize(vNormal),vec3(0.0,0.0,1.0))),2.2);gl_FragColor=vec4(0.35,0.48,1.0,glow*0.42);}`} />
-  </mesh>
+  return <mesh scale={1.13}><sphereGeometry args={[1.58,48,48]}/><shaderMaterial transparent depthWrite={false} blending={2} vertexShader={`varying vec3 vNormal; void main(){vNormal=normalize(normalMatrix*normal);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}`} fragmentShader={`varying vec3 vNormal; void main(){float glow=pow(1.0-abs(dot(normalize(vNormal),vec3(0.0,0.0,1.0))),2.2);gl_FragColor=vec4(0.35,0.48,1.0,glow*0.42);}`}/></mesh>
 }
-
-function Planet() {
-  const mesh = useRef()
-  const ring = useRef()
-  useFrame((_, delta) => {
-    if (mesh.current) mesh.current.rotation.y += delta * 0.12
-    if (ring.current) ring.current.rotation.z += delta * 0.035
-  })
-  return <Float speed={1.2} rotationIntensity={0.18} floatIntensity={0.5}>
-    <group>
-      <mesh ref={mesh}>
-        <sphereGeometry args={[1.55, 96, 96]} />
-        <meshStandardMaterial color="#293b83" roughness={0.8} metalness={0.18} />
-      </mesh>
-      <Atmosphere/>
-      <mesh ref={ring} rotation={[1.12,0.28,0.12]}>
-        <torusGeometry args={[2.04,0.022,8,220]} />
-        <meshBasicMaterial color="#9c8aff" transparent opacity={0.8}/>
-      </mesh>
-      <mesh rotation={[1.12,0.28,0.12]}>
-        <torusGeometry args={[2.22,0.008,8,220]} />
-        <meshBasicMaterial color="#6b8fff" transparent opacity={0.45}/>
-      </mesh>
-    </group>
-  </Float>
+function Planet(){
+ const planetGroup=useRef(),mesh=useRef(),ring=useRef(),pointer=useRef({x:0,y:0})
+ useEffect(()=>{const move=e=>{pointer.current={x:(e.clientX/window.innerWidth-.5)*2,y:(e.clientY/window.innerHeight-.5)*2}};window.addEventListener('pointermove',move);return()=>window.removeEventListener('pointermove',move)},[])
+ useFrame((_,delta)=>{if(mesh.current)mesh.current.rotation.y+=delta*.12;if(ring.current)ring.current.rotation.z+=delta*.035;if(planetGroup.current){planetGroup.current.rotation.y+=(pointer.current.x*.55-planetGroup.current.rotation.y)*.035;planetGroup.current.rotation.x+=(-pointer.current.y*.28-planetGroup.current.rotation.x)*.035}})
+ return <Float speed={1.1} rotationIntensity={.08} floatIntensity={.2}><group ref={planetGroup}><mesh ref={mesh}><sphereGeometry args={[1.55,96,96]}/><meshStandardMaterial color="#293b83" roughness={.8} metalness={.18}/></mesh><Atmosphere/><mesh ref={ring} rotation={[1.12,.28,.12]}><torusGeometry args={[2.04,.022,8,220}/><meshBasicMaterial color="#9c8aff" transparent opacity={.8}/></mesh><mesh rotation={[1.12,.28,.12]}><torusGeometry args={[2.22,.008,8,220}/><meshBasicMaterial color="#6b8fff" transparent opacity={.45}/></mesh></group></Float>
 }
-
-
-
-function ScrollProgress() {
- const [progress,setProgress]=useState(0)
- useEffect(()=>{const update=()=>{const max=document.documentElement.scrollHeight-window.innerHeight;setProgress(max>0?window.scrollY/max*100:0)};window.addEventListener('scroll',update,{passive:true});update();return()=>window.removeEventListener('scroll',update)},[])
- return <div className="scroll-progress"><span style={{width:progress+'%'}}/></div>
-}
-
-function CursorGlow() {
-  const [pos,setPos]=useState({x:0,y:0})
-  useEffect(()=>{const move=e=>setPos({x:e.clientX,y:e.clientY});window.addEventListener('pointermove',move);return()=>window.removeEventListener('pointermove',move)},[])
-  return <div className="cursor-glow" style={{left:pos.x,top:pos.y}}/>
-}
-
-const projects = [
+function ScrollProgress(){const [progress,setProgress]=useState(0);useEffect(()=>{const update=()=>{const max=document.documentElement.scrollHeight-window.innerHeight;setProgress(max>0?window.scrollY/max*100:0)};window.addEventListener('scroll',update,{passive:true});update();return()=>window.removeEventListener('scroll',update)},[]);return <div className="scroll-progress"><span style={{width:progress+'%'}}/></div>}
+function CursorGlow(){const [pos,setPos]=useState({x:0,y:0});useEffect(()=>{const move=e=>setPos({x:e.clientX,y:e.clientY});window.addEventListener('pointermove',move);return()=>window.removeEventListener('pointermove',move)},[]);return <div className="cursor-glow" style={{left:pos.x,top:pos.y}}/>}
+}const projects = [
   {name:'VEYRiX',icon:ShieldAlert,tag:'Multi-hazard intelligence',desc:'A disaster-risk platform combining weather signals, ML predictions and safer-route concepts.',tech:'React · Flask · ML',link:'https://github.com/satyaprime1/Disaster-management'},
   {name:'WasteWise AI',icon:Recycle,tag:'Smart waste operations',desc:'Fill-level forecasting and route optimization for smarter waste collection.',tech:'Python · FastAPI · ML',link:'https://github.com/satyaprime1/Waste-wise-AI'},
   {name:'Hindsight Web Agent',icon:Bot,tag:'AI website builder',desc:'An agentic workflow for turning prompts into websites with memory and iterative refinement.',tech:'AI Agents · Web',link:'https://github.com/satyaprime1/hindsight-web-agent'},
@@ -75,7 +39,7 @@ function App() {
     <ScrollProgress/>
     <CursorGlow/>
     {loading && <motion.div className="loader"><div className="loader-core">SH<span>.</span></div><p>ENTERING THE UNIVERSE</p><div className="loader-line"><span/></div></motion.div>}
-    <div className="scene"><Canvas dpr={[1,1.5]} camera={{position:[0,0,6.5],fov:45}}><ambientLight intensity={0.45}/><pointLight position={[3,4,4]} intensity={3.5} color="#9baeff"/><pointLight position={[-4,-2,-3]} intensity={2} color="#a855f7"/><Stars radius={100} depth={60} count={3200} factor={3} saturation={0}/><Planet/><OrbitControls enableZoom={false} enablePan={false} autoRotate={false}/></Canvas></div>
+    {activePage === "home" && <div className="scene"><Canvas dpr={[1,1.5]} camera={{position:[0,0,6.5],fov:45}}><ambientLight intensity={0.45}/><pointLight position={[3,4,4]} intensity={3.5} color="#9baeff"/><pointLight position={[-4,-2,-3]} intensity={2} color="#a855f7"/><Stars radius={100} depth={60} count={3200} factor={3} saturation={0}/><Planet/><OrbitControls enableZoom={false} enablePan={false} autoRotate={false}/></Canvas></div>}
     <nav className="nav"><a className="logo" href="#" onClick={e=>{e.preventDefault();setActivePage("home")}}>SH<span>.</span></a><div className="navlinks"><a className={activePage==="education"?"active":""} href="#" onClick={e=>{e.preventDefault();setActivePage("education")}}>Education</a><a className={activePage==="experience"?"active":""} href="#" onClick={e=>{e.preventDefault();setActivePage("experience")}}>Experience</a><a className={activePage==="about"?"active":""} href="#" onClick={e=>{e.preventDefault();setActivePage("about")}}>About</a><a className={activePage==="projects"?"active":""} href="#" onClick={e=>{e.preventDefault();setActivePage("projects")}}>Projects</a><a className={activePage==="skills"?"active":""} href="#" onClick={e=>{e.preventDefault();setActivePage("skills")}}>Skills</a><a className={activePage==="achievements"?"active":""} href="#" onClick={e=>{e.preventDefault();setActivePage("achievements")}}>Achievements</a><a className={activePage==="certifications"?"active":""} href="#" onClick={e=>{e.preventDefault();setActivePage("certifications")}}>Certifications</a><a className={activePage==="resume"?"active":""} href="#" onClick={e=>{e.preventDefault();setActivePage("resume")}}>Resume</a><a className={activePage==="contact"?"active":""} href="#" onClick={e=>{e.preventDefault();setActivePage("contact")}}>Contact</a></div><a className="nav-cta" href="mailto:yadavallibhavanirao@gmail.com">Let's talk <ArrowUpRight size={15}/></a></nav>
     <section className="hero" id="home"><div className="hero-copy"><motion.p initial={{opacity:0,y:15}} animate={{opacity:1,y:0}} className="eyebrow"><span className="dot"/> AVAILABLE TO LEARN & BUILD</motion.p><motion.h1 initial={{opacity:0,y:25}} animate={{opacity:1,y:0}} transition={{delay:.15}}>I build things<br/>for the <span className="gradient">future.</span></motion.h1><p className="hero-sub">Satya Harsha Yadavalli · CSE student, developer and curious builder.</p><div className="hero-actions"><a className="primary" href="#" onClick={e=>{e.preventDefault();setActivePage("projects")}}>Explore my work <ArrowUpRight size={17}/></a><a className="secondary" href="#" onClick={e=>{e.preventDefault();setActivePage("about")}}>Discover more <ArrowDown size={17}/></a></div></div><div className="planet-hint">INTERACTIVE ORBIT <span>↗</span></div><div className="hero-bottom"><span>SCROLL TO EXPLORE</span><span>01 / THE UNIVERSE</span></div></section>
     <section id="education" className="section education"><div className="section-label">01 — EDUCATION</div><div><h2>Learning<br/><span className="muted">in motion.</span></h2><div className="milestone-list"><article className="milestone"><span className="milestone-year">2025 — NOW</span><div><h3>B.Tech — Computer Science and Engineering</h3><p>Computer Science and Engineering student at IARE, Hyderabad.</p></div></article></div></div></section>
