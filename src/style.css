@@ -14,3 +14,6 @@
 
 /* Ambient cursor glow */
 .cursor-glow{position:fixed;z-index:1;width:320px;height:320px;border-radius:50%;pointer-events:none;transform:translate(-50%,-50%);background:radial-gradient(circle,rgba(107,119,255,.075),rgba(168,85,247,.025) 38%,transparent 70%);mix-blend-mode:screen;transition:left .08s linear,top .08s linear}@media(pointer:coarse){.cursor-glow{display:none}}
+
+/* Resume feature section */
+.resume-panel{border:1px solid #292a40;border-radius:24px;padding:clamp(28px,5vw,55px);background:radial-gradient(ellipse at 100% 0%,#7168ff18,transparent 55%),linear-gradient(135deg,#0c0d1b,#080914);position:relative;overflow:hidden}.resume-panel h2{margin-top:28px}.resume-panel p{color:#a5a5bd;line-height:1.85;max-width:600px}.resume-orb{width:70px;height:70px;border:1px solid #8586e455;border-radius:50%;display:grid;place-items:center;font-size:22px;font-weight:700;box-shadow:0 0 40px #8586e422}.resume-orb span{color:#a78bfa}.resume-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
