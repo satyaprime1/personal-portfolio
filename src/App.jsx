@@ -15,7 +15,7 @@ function Planet(){
 }
 function ScrollProgress(){const [progress,setProgress]=useState(0);useEffect(()=>{const update=()=>{const max=document.documentElement.scrollHeight-window.innerHeight;setProgress(max>0?window.scrollY/max*100:0)};window.addEventListener('scroll',update,{passive:true});update();return()=>window.removeEventListener('scroll',update)},[]);return <div className="scroll-progress"><span style={{width:progress+'%'}}/></div>}
 function CursorGlow(){const [pos,setPos]=useState({x:0,y:0});useEffect(()=>{const move=e=>setPos({x:e.clientX,y:e.clientY});window.addEventListener('pointermove',move);return()=>window.removeEventListener('pointermove',move)},[]);return <div className="cursor-glow" style={{left:pos.x,top:pos.y}}/>}
-}const projects = [
+const projects = [
   {name:'VEYRiX',icon:ShieldAlert,tag:'Multi-hazard intelligence',desc:'A disaster-risk platform combining weather signals, ML predictions and safer-route concepts.',tech:'React · Flask · ML',link:'https://github.com/satyaprime1/Disaster-management'},
   {name:'WasteWise AI',icon:Recycle,tag:'Smart waste operations',desc:'Fill-level forecasting and route optimization for smarter waste collection.',tech:'Python · FastAPI · ML',link:'https://github.com/satyaprime1/Waste-wise-AI'},
   {name:'Hindsight Web Agent',icon:Bot,tag:'AI website builder',desc:'An agentic workflow for turning prompts into websites with memory and iterative refinement.',tech:'AI Agents · Web',link:'https://github.com/satyaprime1/hindsight-web-agent'},
