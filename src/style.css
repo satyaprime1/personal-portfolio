@@ -38,3 +38,9 @@
 .hero{isolation:isolate}
 .section,.contact{position:relative;z-index:4;background:#050611}
 @media(max-width:850px){.scene{width:100%;height:100vh;left:0;right:0;opacity:.38;mask-image:linear-gradient(to bottom,black 60%,transparent)}.hero-copy{width:100%;max-width:580px}}
+
+/* Final fixes: isolate the interactive hero planet and keep every inner page full-screen */
+.scene{position:fixed!important;top:0!important;right:0!important;left:auto!important;bottom:auto!important;width:56vw!important;height:100vh!important;inset:0 0 auto auto!important;z-index:0!important;pointer-events:auto!important;}
+main>section:not(#home){min-height:100vh!important;background:#050611!important;position:relative!important;z-index:4!important;}
+#home{position:relative;z-index:1;}
+@media(max-width:850px){.scene{width:100vw!important;height:100vh!important;opacity:.35!important;}}
