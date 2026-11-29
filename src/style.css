@@ -20,3 +20,6 @@
 
 /* Page progress */
 .scroll-progress{position:fixed;top:0;left:0;right:0;height:2px;z-index:30;background:#16172a}.scroll-progress span{display:block;height:100%;background:linear-gradient(90deg,#829bff,#bd8bff);box-shadow:0 0 12px #a78bfa;transition:width .08s linear}
+
+/* Timeline reveal and timeline markers */
+.milestone{position:relative;transition:transform .25s,border-color .25s}.milestone:hover{transform:translateX(5px);border-color:#55567c}.milestone-year{color:#a78bfa}.milestone h3{transition:color .2s}.milestone:hover h3{color:#e1ddff}.milestone-list{position:relative}
