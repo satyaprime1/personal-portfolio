@@ -4,21 +4,37 @@ import { Stars, Float, OrbitControls } from '@react-three/drei'
 import { motion } from 'framer-motion'
 import { Github, Linkedin, Mail, ArrowDown, ArrowUpRight } from 'lucide-react'
 
+function Atmosphere() {
+  return <mesh scale={1.13}>
+    <sphereGeometry args={[1.58, 48, 48]} />
+    <shaderMaterial transparent depthWrite={false blending={2} vertexShader={`varying vec3 vNormal; void main(){vNormal=normalize(normalMatrix*normal);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}`} fragmentShader={`varying vec3 vNormal; void main(){float glow=pow(1.0-abs(dot(normalize(vNormal),vec3(0.0,0.0,1.0))),2.2);gl_FragColor=vec4(0.35,0.48,1.0,glow*0.42);}`} />
+  </mesh>
+}
+
 function Planet() {
   const mesh = useRef()
-  useFrame((_, delta) => { if (mesh.current) mesh.current.rotation.y += delta * 0.12 })
-  return (
-    <Float speed={1.4} rotationIntensity={0.25} floatIntensity={0.7}>
+  const ring = useRef()
+  useFrame((_, delta) => {
+    if (mesh.current) mesh.current.rotation.y += delta * 0.12
+    if (ring.current) ring.current.rotation.z += delta * 0.035
+  })
+  return <Float speed={1.2} rotationIntensity={0.18} floatIntensity={0.5}>
+    <group>
       <mesh ref={mesh}>
-        <sphereGeometry args={[1.55, 64, 64]} />
-        <meshStandardMaterial color="#243b82" roughness={0.72} metalness={0.25} />
+        <sphereGeometry args={[1.55, 96, 96]} />
+        <meshStandardMaterial color="#293b83" roughness={0.8} metalness={0.18} />
       </mesh>
-      <mesh rotation={[1.1, 0.25, 0.2]}>
-        <torusGeometry args={[2.15, 0.035, 12, 180]} />
-        <meshBasicMaterial color="#a78bfa" />
+      <Atmosphere/>
+      <mesh ref={ring} rotation={[1.12,0.28,0.12]}>
+        <torusGeometry args={[2.04,0.022,8,220]} />
+        <meshBasicMaterial color="#9c8aff" transparent opacity={0.8}/>
       </mesh>
-    </Float>
-  )
+      <mesh rotation={[1.12,0.28,0.12]}>
+        <torusGeometry args={[2.22,0.008,8,220]} />
+        <meshBasicMaterial color="#6b8fff" transparent opacity={0.45}/>
+      </mesh>
+    </group>
+  </Float>
 }
 
 const projects = [
@@ -29,12 +45,11 @@ const projects = [
   {name:'Smart File Organizer',tag:'Developer utility',desc:'A Python utility that organizes files into categories with safe handling and logging.',tech:'Python · CLI',link:'https://github.com/satyaprime1/smart-file-organizer'},
   {name:'Weather Extension',tag:'Browser utility',desc:'A lightweight weather extension using Open-Meteo and a city-search interface.',tech:'JavaScript · Chrome',link:'https://github.com/satyaprime1/weather-report-chrome-extension'},
 ]
-
 const skills = ['Python','Java','Machine Learning','React','JavaScript','Flask','FastAPI','SQL','Git','AI Agents','Three.js','Problem Solving']
 
 function App() {
   return <main>
-    <div className="scene"><Canvas camera={{position:[0,0,6.5],fov:45}}><ambientLight intensity={0.6}/><pointLight position={[3,4,4]} intensity={3} color="#8b9cff"/><pointLight position={[-4,-2,-3]} intensity={1.5} color="#a855f7"/><Stars radius={90} depth={55} count={2500} factor={3} saturation={0}/><Planet/><OrbitControls enableZoom={false} enablePan={false} autoRotate={false}/></Canvas></div>
+    <div className="scene"><Canvas dpr={[1,1.5]} camera={{position:[0,0,6.5],fov:45}}><ambientLight intensity={0.45}/><pointLight position={[3,4,4]} intensity={3.5} color="#9baeff"/><pointLight position={[-4,-2,-3]} intensity={2} color="#a855f7"/><Stars radius={100} depth={60} count={3200} factor={3} saturation={0}/><Planet/><OrbitControls enableZoom={false} enablePan={false} autoRotate={false}/></Canvas></div>
     <nav className="nav"><a className="logo" href="#home">SH<span>.</span></a><div className="navlinks"><a href="#about">About</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#contact">Contact</a></div><a className="nav-cta" href="mailto:yadavallibhavanirao@gmail.com">Let's talk <ArrowUpRight size={15}/></a></nav>
     <section className="hero" id="home"><div className="hero-copy"><motion.p initial={{opacity:0,y:15}} animate={{opacity:1,y:0}} className="eyebrow"><span className="dot"/> AVAILABLE TO LEARN & BUILD</motion.p><motion.h1 initial={{opacity:0,y:25}} animate={{opacity:1,y:0}} transition={{delay:.15}}>I build things<br/>for the <span className="gradient">future.</span></motion.h1><p className="hero-sub">Satya Harsha Yadavalli · AI/ML student, developer and curious builder.</p><div className="hero-actions"><a className="primary" href="#projects">Explore my work <ArrowUpRight size={17}/></a><a className="secondary" href="#about">Discover more <ArrowDown size={17}/></a></div></div><div className="planet-hint">INTERACTIVE ORBIT <span>↗</span></div><div className="hero-bottom"><span>SCROLL TO EXPLORE</span><span>01 / THE UNIVERSE</span></div></section>
     <section id="about" className="section about"><div className="section-label">01 — ABOUT</div><div><h2>Curiosity turns<br/><span className="muted">into creation.</span></h2><p className="about-text">I'm a B.Tech student exploring AI, machine learning and software engineering. I enjoy turning ambitious ideas into practical projects, experimenting with emerging tools and learning by building.</p><p className="about-text">My journey spans intelligent systems, web applications, automation and hackathon projects — always with a focus on solving real problems.</p></div></section>
