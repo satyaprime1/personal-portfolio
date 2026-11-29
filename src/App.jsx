@@ -63,8 +63,16 @@ const skills = ['Python','Java','Machine Learning','React','JavaScript','Flask',
 
 function App() {
   const [loading, setLoading] = useState(true)
+  const [activePage, setActivePage] = useState('home')
+  useEffect(() => {
+    document.querySelectorAll('main > section').forEach(section => {
+      section.style.display = section.id === activePage ? '' : 'none'
+    })
+    window.scrollTo({ top: 0, behavior: 'smooth' })
+  }, [activePage])
   useEffect(() => { const timer = setTimeout(() => setLoading(false), 1600); return () => clearTimeout(timer) }, [])
   return <main>
+    <ScrollProgress/>
     <CursorGlow/>
     {loading && <motion.div className="loader"><div className="loader-core">SH<span>.</span></div><p>ENTERING THE UNIVERSE</p><div className="loader-line"><span/></div></motion.div>}
     <div className="scene"><Canvas dpr={[1,1.5]} camera={{position:[0,0,6.5],fov:45}}><ambientLight intensity={0.45}/><pointLight position={[3,4,4]} intensity={3.5} color="#9baeff"/><pointLight position={[-4,-2,-3]} intensity={2} color="#a855f7"/><Stars radius={100} depth={60} count={3200} factor={3} saturation={0}/><Planet/><OrbitControls enableZoom={false} enablePan={false} autoRotate={false}/></Canvas></div>
