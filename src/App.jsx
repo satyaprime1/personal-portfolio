@@ -30,7 +30,7 @@ function App() {
   const [activePage, setActivePage] = useState('home')
   useEffect(() => {
     document.querySelectorAll('main > section').forEach(section => {
-      section.style.display = section.id === activePage ? '' : 'none'
+      if(section.id === activePage){section.style.display='';section.classList.remove('page-slide-in');void section.offsetWidth;section.classList.add('page-slide-in')}else{section.style.display='none';section.classList.remove('page-slide-in')}
     })
     window.scrollTo({ top: 0, behavior: 'smooth' })
   }, [activePage])
