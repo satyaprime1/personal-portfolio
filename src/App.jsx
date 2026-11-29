@@ -57,7 +57,8 @@ const skills = ['Python','Java','Machine Learning','React','JavaScript','Flask',
 function App() {
   const [loading, setLoading] = useState(true)
   useEffect(() => { const timer = setTimeout(() => setLoading(false), 1600); return () => clearTimeout(timer) }, [])
-  return <main>\n    <CursorGlow/>
+  return <main>
+    <CursorGlow/>
     {loading && <motion.div className="loader"><div className="loader-core">SH<span>.</span></div><p>ENTERING THE UNIVERSE</p><div className="loader-line"><span/></div></motion.div>}
     <div className="scene"><Canvas dpr={[1,1.5]} camera={{position:[0,0,6.5],fov:45}}><ambientLight intensity={0.45}/><pointLight position={[3,4,4]} intensity={3.5} color="#9baeff"/><pointLight position={[-4,-2,-3]} intensity={2} color="#a855f7"/><Stars radius={100} depth={60} count={3200} factor={3} saturation={0}/><Planet/><OrbitControls enableZoom={false} enablePan={false} autoRotate={false}/></Canvas></div>
     <nav className="nav"><a className="logo" href="#home">SH<span>.</span></a><div className="navlinks"><a href="#education">Education</a><a href="#about">About</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#achievements">Journey</a><a href="#contact">Contact</a></div><a className="nav-cta" href="mailto:yadavallibhavanirao@gmail.com">Let's talk <ArrowUpRight size={15}/></a></nav>
