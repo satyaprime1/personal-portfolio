@@ -82,3 +82,16 @@ personal-portfolio/
 │   └── contact.html
 │
 └── README.md
+
+
+
+## Contact form data
+
+The contact form is backed by SQLite through Flask-SQLAlchemy. Submitted messages are stored in the application's message model, while Flask flash messages provide feedback after form submission.
+
+When developing or deploying the portfolio:
+
+- Keep the database configuration in the application configuration rather than hard-coding environment-specific paths in route handlers.
+- Do not commit local database files or secrets.
+- Test both successful form submission and invalid or incomplete submissions.
+- Verify that the contact page remains usable on narrow mobile screens.
